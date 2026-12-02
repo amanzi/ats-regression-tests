@@ -243,9 +243,20 @@
       <Parameter name="temporal discretization order" type="int" value="1"/>
       <Parameter name="cfl" type="double" value="1.0"/>
       <Parameter name="maximum timestep [s]" type="double" value="17280.0"/>
-      <Parameter name="diffusivity phase" type="string" value="aqueous"/>
+      <Parameter name="transport phase" type="string" value="aqueous"/>
       <ParameterList name="tortuosity [-]" type="ParameterList">
-        <Parameter name="aqueous" type="double" value="1.0"/>
+      </ParameterList>
+      <ParameterList name="molecular diffusivity [m^2 s^-1]" type="ParameterList">
+        <Parameter name="O2(aq)" type="double" value="2.0e-9"/>
+        <Parameter name="H2(aq)" type="double" value="4.5e-9"/>
+        <Parameter name="CH4(aq)" type="double" value="1.49e-9"/>
+        <Parameter name="CO2(aq)" type="double" value="1.9e-9"/>
+        <Parameter name="DOM1" type="double" value="1.0e-9"/>
+        <Parameter name="DOM1_A-" type="double" value="1.0e-9"/>
+        <Parameter name="H+" type="double" value="9.3e-9"/>
+        <Parameter name="Acetate-" type="double" value="1.09e-9"/>
+        <Parameter name="Fe++" type="double" value="7.19e-10"/>
+        <Parameter name="Fe+++" type="double" value="6.04e-10"/>
       </ParameterList>
 
       <ParameterList name="diffusion" type="ParameterList">
@@ -269,12 +280,6 @@
             <Parameter name="strong threshold" type="double" value="0.65"/>
           </ParameterList>
         </ParameterList>
-      </ParameterList>
-
-      <ParameterList name="molecular diffusivity [m^2 s^-1]" type="ParameterList">
-        <!-- All aqueous components now use saturation-dependent Millington-Quirk diffusivity
-             supplied via the molecular_diffusivity.<component> state evaluators below
-             (D0 * phi^0.33 * s_l^2.33). No constant values are set here. -->
       </ParameterList>
 
       <ParameterList name="boundary conditions" type="ParameterList">
@@ -440,9 +445,14 @@
       <Parameter name="has advection" type="bool" value="false"/>
       <Parameter name="has dispersion" type="bool" value="false"/>
       <Parameter name="has diffusion" type="bool" value="true"/>
-      <Parameter name="diffusivity phase" type="string" value="gaseous"/>
+      <Parameter name="transport phase" type="string" value="gaseous"/>
       <ParameterList name="tortuosity [-]" type="ParameterList">
-        <Parameter name="gaseous" type="double" value="1.0"/>
+      </ParameterList>
+      <ParameterList name="molecular diffusivity [m^2 s^-1]" type="ParameterList">
+        <Parameter name="O2(gas)" type="double" value="2.0e-5"/>
+        <Parameter name="H2(gas)" type="double" value="7.5e-5"/>
+        <Parameter name="CH4(gas)" type="double" value="2.21e-5"/>
+        <Parameter name="CO2(gas)" type="double" value="1.6e-5"/>
       </ParameterList>
 
       <ParameterList name="diffusion" type="ParameterList">
@@ -466,9 +476,6 @@
             <Parameter name="strong threshold" type="double" value="0.65"/>
           </ParameterList>
         </ParameterList>
-      </ParameterList>
-
-      <ParameterList name="molecular diffusivity [m^2 s^-1]" type="ParameterList">
       </ParameterList>
 
       <ParameterList name="boundary conditions" type="ParameterList">
@@ -797,185 +804,61 @@
         <Parameter name="first source key" type="string" value="CO2_gas_exchange_numerator"/>
         <Parameter name="second source key" type="string" value="CO2_exchange_denom"/>
       </ParameterList>
-
       <ParameterList name="zero_source" type="ParameterList">
         <Parameter name="evaluator type" type="string" value="independent variable constant"/>
         <Parameter name="value" type="double" value="0.0"/>
       </ParameterList>
-
-      <ParameterList name="molecular_diffusivity.O2(gas)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{O2_diff_gas}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.H2(gas)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{H2_diff_gas}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.CH4(gas)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{CH4_diff_gas}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.CO2(gas)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{CO2_diff_gas}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.O2(aq)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{O2_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.H2(aq)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{H2_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.CH4(aq)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{CH4_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.CO2(aq)" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{CO2_diff_aq}"/>
-      </ParameterList>
-      <!-- MQ saturation-dependent aqueous diffusivity for the remaining (non-volatile) components -->
-      <ParameterList name="molecular_diffusivity.DOM1" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{DOM1_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.DOM1_A-" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{DOM1_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.H+" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{Hp_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.Acetate-" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{Acetate_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.Fe++" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{Fepp_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="molecular_diffusivity.Fe+++" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="additive evaluator"/>
-        <Parameter name="dependencies" type="Array(string)" value="{Feppp_diff_aq}"/>
-      </ParameterList>
-      <ParameterList name="phi_pow_4_3" type="ParameterList">
+      <ParameterList name="phi_pow_1_3" type="ParameterList">
         <Parameter name="evaluator type" type="string" value="secondary variable from function"/>
         <Parameter name="dependencies" type="Array(string)" value="{porosity}"/>
         <ParameterList name="function" type="ParameterList">
           <ParameterList name="function-standard-math" type="ParameterList">
             <Parameter name="operator" type="string" value="pow"/>
-            <Parameter name="parameter" type="double" value="0.33"/> <!-- subtracted by 1 as diffusion term in ADE already has \phi -->
+            <Parameter name="parameter" type="double" value="0.33"/>
           </ParameterList>
         </ParameterList>
       </ParameterList>
-      <ParameterList name="sat_gas_pow_10_3" type="ParameterList">
+      <ParameterList name="sat_gas_pow_7_3" type="ParameterList">
         <Parameter name="evaluator type" type="string" value="secondary variable from function"/>
         <Parameter name="dependencies" type="Array(string)" value="{saturation_gas}"/>
         <ParameterList name="function" type="ParameterList">
           <ParameterList name="function-standard-math" type="ParameterList">
             <Parameter name="operator" type="string" value="pow"/>
-            <Parameter name="parameter" type="double" value="2.33"/> <!-- subtracted by 1 as diffusion term in ADE already has s_g -->
+            <Parameter name="parameter" type="double" value="2.33"/>
           </ParameterList>
         </ParameterList>
       </ParameterList>
-      <ParameterList name="sat_liquid_pow_10_3" type="ParameterList">
+      <ParameterList name="sat_liquid_pow_7_3" type="ParameterList">
         <Parameter name="evaluator type" type="string" value="secondary variable from function"/>
         <Parameter name="dependencies" type="Array(string)" value="{saturation_liquid}"/>
         <ParameterList name="function" type="ParameterList">
           <ParameterList name="function-standard-math" type="ParameterList">
             <Parameter name="operator" type="string" value="pow"/>
-            <Parameter name="parameter" type="double" value="2.33"/> <!-- subtracted by 1 as diffusion term in ADE already has s_l -->
+            <Parameter name="parameter" type="double" value="2.33"/>
           </ParameterList>
         </ParameterList>
       </ParameterList>
-      <ParameterList name="O2_diff_gas" type="ParameterList">
+      <ParameterList name="tortuosity.gaseous" type="ParameterList">
         <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="2.0e-5"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_gas_pow_10_3}"/>
+        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_1_3, sat_gas_pow_7_3}"/>
       </ParameterList>
-      <ParameterList name="O2_diff_aq" type="ParameterList">
+      <ParameterList name="tortuosity.aqueous" type="ParameterList">
         <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="2.0e-9"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
+        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_1_3, sat_liquid_pow_7_3}"/>
       </ParameterList>
-      <ParameterList name="H2_diff_gas" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="7.5e-5"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_gas_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="H2_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="4.5e-9"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="CH4_diff_gas" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="2.21e-5"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_gas_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="CH4_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="1.49e-9"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="CO2_diff_gas" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="1.6e-5"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_gas_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="CO2_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="1.9e-9"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-      <!-- free-water D0 [m^2/s] for the remaining aqueous components (Millington-Quirk) -->
-      <ParameterList name="DOM1_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="1.0e-9"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="Hp_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="9.3e-9"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="Acetate_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="1.09e-9"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="Fepp_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="7.19e-10"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-      <ParameterList name="Feppp_diff_aq" type="ParameterList">
-        <Parameter name="evaluator type" type="string" value="multiplicative evaluator"/>
-        <Parameter name="coefficient" type="double" value="6.04e-10"/>
-        <Parameter name="dependencies" type="Array(string)" value="{phi_pow_4_3, sat_liquid_pow_10_3}"/>
-      </ParameterList>
-
-<!--      <ParameterList name="pressure@reactive_transport_next">
-        <Parameter name="evaluator type" type="string" value="alias"/>
-        <Parameter name="target" type="string" value="pressure"/>
-      </ParameterList>
-      <ParameterList name="pressure@reactive_transport_current">
-        <Parameter name="evaluator type" type="string" value="alias"/>
-        <Parameter name="target" type="string" value="pressure"/>
-      </ParameterList>
-      <ParameterList name="pressure@subsurface_gas_transport_next">
-        <Parameter name="evaluator type" type="string" value="alias"/>
-        <Parameter name="target" type="string" value="pressure"/>
-      </ParameterList>
-      <ParameterList name="pressure@subsurface_gas_transport_current">
-        <Parameter name="evaluator type" type="string" value="alias"/>
-        <Parameter name="target" type="string" value="pressure"/>
-      </ParameterList>-->
 
       <ParameterList name="primary_free_ion_concentration">
         <Parameter name="evaluator type" type="string" value="primary variable"/>
+      </ParameterList>
+      <ParameterList name="saturation_liquid@reactive_transport_next">
+        <Parameter name="evaluator type" type="string" value="temporal interpolation"/>
+        <Parameter name="current tag" type="string" value="current"/>
+        <Parameter name="next tag" type="string" value=""/>
+      </ParameterList>
+      <ParameterList name="porosity@subsurface_gas_transport_next">
+        <Parameter name="evaluator type" type="string" value="temporal interpolation"/>
+        <Parameter name="current tag" type="string" value="current"/>
+        <Parameter name="next tag" type="string" value=""/>
       </ParameterList>
 
       <ParameterList name="water_content" type="ParameterList">
