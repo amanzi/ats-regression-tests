@@ -1,0 +1,184 @@
+#Description: 1D microbial degradation problem without biomass
+SIMULATION
+  SIMULATION_TYPE SUBSURFACE
+  PROCESS_MODELS
+    SUBSURFACE_TRANSPORT transport
+      MODE GIRT
+    /
+  /
+END
+SUBSURFACE
+#=========================== numerical methods ================================
+NUMERICAL_METHODS TRANSPORT
+  LINEAR_SOLVER
+    SOLVER DIRECT
+  /
+END
+#=========================== flow mode ========================================
+# Uniform velocity (see below). No flow mode specified.
+#=========================== useful tranport parameters ==================
+SPECIFIED_VELOCITY
+  UNIFORM? YES
+  DATASET 1.d0 0.d0 0.d0 m/yr
+END
+#=========================== chemistry ========================================
+CHEMISTRY
+PRIMARY_SPECIES
+  DOM1
+  O2(aq)
+  H+ 
+  Acetate-
+  H2(aq)
+  # # Tracer
+  Fe++
+  Fe+++
+  CH4(aq)
+  CO2(aq)
+  DOM1_A-
+/
+DECOUPLED_EQUILIBRIUM_REACTIONS
+  DOM1
+  O2(aq)
+  H+ 
+  Acetate-
+  H2(aq)
+  # # Tracer
+  Fe++
+  Fe+++
+  CH4(aq)
+  CO2(aq)
+  DOM1_A-
+/
+SECONDARY_SPECIES
+  OH-
+  HCO3-
+  DOM1_HA(aq)
+  # FeCO3+
+  # Fe(OH)4-
+  Acetic_acid(aq)
+  # FeCH3COO+
+  # FeIIIDOM1(aq)
+  # FeIIDOM1(aq)
+  # FeIIIAcetate(aq)
+  # Fe(OH)2(aq)
+  # FeCO3(aq)
+  CO3--
+  # CaHCO3+
+/
+PASSIVE_GAS_SPECIES 
+  CO2(g)*
+  O2(g) 
+/
+
+  LOG_FORMULATION
+  ACTIVITY_COEFFICIENTS TIMESTEP
+  DATABASE ./db/hanford_nm_DOMacid_tune.dat
+
+  OUTPUT
+    ALL
+    TOTAL
+  /
+END
+
+#=========================== solver options ===================================
+
+#=========================== discretization ===================================
+GRID
+  TYPE STRUCTURED
+  NXYZ 100 1 1
+  BOUNDS
+    0.d0 0.d0 0.d0
+    6.d0 1.d0 1.d0
+  /
+END
+
+#=========================== fluid properties =================================
+FLUID_PROPERTY
+  DIFFUSION_COEFFICIENT 1.d-9
+END
+
+#=========================== material properties ==============================
+MATERIAL_PROPERTY soil1
+  ID 1
+  POROSITY 0.25d0
+  TORTUOSITY 1.d0
+END
+
+#=========================== output options ===================================
+OUTPUT
+#  TIMES y 5. 10. 15. 20.
+  TIMES y 0.25 0.50 0.75 1.
+  FORMAT HDF5
+END
+
+#=========================== times ============================================
+TIME
+  FINAL_TIME 1.d0 y            ! A(aq) at 50m midpoint
+  INITIAL_TIMESTEP_SIZE 1.d0 h
+  MAXIMUM_TIMESTEP_SIZE 2.5d-1 y
+END
+
+#=========================== regions ==========================================
+REGION all
+  COORDINATES
+    0.d0 0.d0 0.d0
+    6.d0 1.d0 1.d0
+  /
+END
+
+REGION west
+  FACE WEST
+  COORDINATES
+    0.d0 0.d0 0.d0
+    0.d0 1.d0 1.d0
+  /
+END
+
+REGION east
+  FACE EAST
+  COORDINATES
+    6.d0 0.d0 0.d0
+    6.d0 1.d0 1.d0
+  /
+END
+
+#=========================== transport conditions =============================
+TRANSPORT_CONDITION initial
+  TYPE ZERO_GRADIENT
+  CONSTRAINT_LIST
+    0.d0 rainfall
+  /
+END
+
+#=========================== rainfall/initial constraint ====================
+CONSTRAINT rainfall
+  CONCENTRATIONS
+    DOM1                 1.0e-15 F
+    O2(aq)               2.6e-4 F ## # KH_O2 *x_gas/0.018 = 2.27e-5*0.21/0.018        #0.21 G O2(g) # 1.0e-10 T 
+    H+                   5.59 P
+    Acetate-             1.0e-15 F
+    H2(aq)               1.0e-15 F
+    # # Tracer             1.0e-10 T
+    Fe++                 0.37e-3 F
+    Fe+++                1.0e-15 F
+    CH4(aq)              1.0e-15 F # KH_CH4*x_gas/0.018 = 2.42e-5*1.9e-6/0.018
+    CO2(aq)              1.0e-15 F  # KH_CO2*x_gas/0.018 = 6.13e-4*4.25e-4/0.018      # 425e-6 G CO2(g)* # 1.0e-10 T 
+    DOM1_A-              1.0e-15 F
+  /
+END
+
+#=========================== condition couplers ===============================
+INITIAL_CONDITION
+  TRANSPORT_CONDITION initial
+  REGION all
+END
+BOUNDARY_CONDITION outlet
+  TRANSPORT_CONDITION initial
+  REGION east
+END
+#=========================== stratigraphy couplers ============================
+STRATA
+  REGION all
+  MATERIAL soil1
+END
+END_SUBSURFACE

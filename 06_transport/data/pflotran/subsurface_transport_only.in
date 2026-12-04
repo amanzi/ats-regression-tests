@@ -1,0 +1,417 @@
+SIMULATION
+SIMULATION_TYPE SUBSURFACE
+  PROCESS_MODELS
+  SUBSURFACE_TRANSPORT transport
+    MODE GIRT
+    OPTIONS
+    /
+  END
+  /
+END
+SUBSURFACE
+REFERENCE_LIQUID_DENSITY 1.d3
+#=========================== numerical methods ================================
+NUMERICAL_METHODS TRANSPORT
+LINEAR_SOLVER
+  SOLVER DIRECT
+/
+END
+#=========================== chemistry ========================================
+CHEMISTRY
+PRIMARY_SPECIES
+DOM1
+# DOM1_A-
+O2(aq)
+H+ 
+Acetate-
+H2(aq)
+# # Tracer
+Fe++
+Fe+++
+CH4(aq)
+CO2(aq)
+DOM1_A-
+/
+DECOUPLED_EQUILIBRIUM_REACTIONS
+DOM1
+# DOM1_A-
+O2(aq)
+H+ 
+Acetate-
+H2(aq)
+# # Tracer
+Fe++
+Fe+++
+CH4(aq)
+CO2(aq)
+DOM1_A-
+/
+SECONDARY_SPECIES
+OH-
+HCO3-
+DOM1_HA(aq)
+Acetic_acid(aq)
+# FeCO3+
+# Fe(OH)4-
+# Acetic_acid(aq)
+# FeCH3COO+
+# # FeIIIDOM1(aq)  
+# FeIIDOM1(aq)
+# FeIIIAcetate(aq)
+# Fe(OH)2(aq)
+# FeCO3(aq)
+CO3--
+# CaHCO3+
+/
+PASSIVE_GAS_SPECIES 
+CO2(g)*
+O2(g)
+/
+MINERALS
+SOM
+Fe(OH)3
+/
+MINERAL_KINETICS
+SOM
+  PREFACTOR
+    RATE_CONSTANT -5.610
+  /
+/
+Fe(OH)3
+  PREFACTOR
+    RATE_CONSTANT -20.0     # inert in the spinup (xml volume fraction = 0)
+  /
+/
+/
+
+# ## DOM aerobic respiration
+# MICROBIAL_REACTION
+# REACTION 1.0e+00 DOM1  + 1.0e+00 O2(aq)  -> 1.0e+00 CO2(aq) + 1.0 H2O 
+# RATE_CONSTANT       8.00e-07
+# MONOD
+#   SPECIES_NAME        O2(aq)
+#   HALF_SATURATION_CONSTANT 1.0e-04
+#   THRESHOLD_CONCENTRATION 1.1e-20
+# /
+# MONOD
+#   SPECIES_NAME        DOM1
+#   HALF_SATURATION_CONSTANT 1.0e-02
+#   THRESHOLD_CONCENTRATION 1.1e-20
+# /
+# /
+
+
+
+# # Microbial fermentation 
+# MICROBIAL_REACTION
+#   REACTION 1.00e+00 DOM1  + 3.33e-01 H2O  -> 3.33e-01 Acetate-  + 3.333e-01 CO2(aq)  + 3.33e-01 H+  + 6.67e-01 H2(aq)
+#   RATE_CONSTANT       0.3e-08
+#   MONOD
+#     SPECIES_NAME        DOM1
+#     HALF_SATURATION_CONSTANT 1.0e-02
+#     THRESHOLD_CONCENTRATION 0.0e+00
+#   /
+#   INHIBITION
+#     SPECIES_NAME        O2(aq)
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 1.00e-05
+#   /
+#   INHIBITION
+#     SPECIES_NAME        Acetate-
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 2.00e-2
+#   /
+# /
+
+# # # Acetate aerobic respiration 
+# MICROBIAL_REACTION
+#   REACTION 1.0e+00 Acetate-  + 2.0e+00 O2(aq)  + 1.0e+00 H+  -> 2.0e+00 CO2(aq)  + 2.0e+00 H2O 
+#   RATE_CONSTANT       1.5e-09
+#   MONOD
+#     SPECIES_NAME        O2(aq)
+#     HALF_SATURATION_CONSTANT 1.0e-04
+#     THRESHOLD_CONCENTRATION 0.0e+00
+#   /
+#   MONOD
+#     SPECIES_NAME        Acetate-
+#     HALF_SATURATION_CONSTANT 4.0e-02
+#     THRESHOLD_CONCENTRATION 0.0e+00
+#   /
+# /
+
+
+# # Hydrogen oxidation
+# MICROBIAL_REACTION
+#   REACTION 2.0e+00 H2(aq)  + 1.0e+00 O2(aq)  -> 2.0e+00 H2O 
+#   RATE_CONSTANT       1.5e-06
+#   MONOD
+#     SPECIES_NAME        H2(aq)
+#     HALF_SATURATION_CONSTANT 1.00e-01
+#     THRESHOLD_CONCENTRATION 0.00e+00
+#   /
+#   MONOD
+#     SPECIES_NAME        O2(aq)
+#     HALF_SATURATION_CONSTANT 1.00e-04
+#     THRESHOLD_CONCENTRATION 0.00e+00
+#   /
+# /
+
+
+# # # Hydrogenotrophic methanogenesis
+# MICROBIAL_REACTION
+#   REACTION 4.00e+00 H2(aq)  + 1.00e+00 CO2(aq)  -> 1.00e+00 CH4(aq)  + 2.00e+00 H2O
+#   RATE_CONSTANT       1.00e-09
+#   MONOD
+#     SPECIES_NAME        H2(aq)
+#     HALF_SATURATION_CONSTANT 1.00e-06
+#     THRESHOLD_CONCENTRATION 1.10e-15
+#   /
+#   MONOD
+#     SPECIES_NAME        CO2(aq)
+#     HALF_SATURATION_CONSTANT 0.50e-03
+#     THRESHOLD_CONCENTRATION 1.10e-15
+#   /
+#   INHIBITION
+#     SPECIES_NAME        O2(aq)
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 1.00e-05
+#   /
+#   INHIBITION
+#     SPECIES_NAME        Fe+++
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 1.00e-10
+#   /
+#   INHIBITION
+#     SPECIES_NAME        H+
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 1.0e-4  #1.78e-07
+#   /
+# /
+
+
+# # # Acetoclastic methanogenesis
+# MICROBIAL_REACTION
+#   REACTION 1.00e+00 Acetate-  + 1.00e+00 H+  -> 1.00e+00 CH4(aq)  + 1.00e+00 CO2(aq) 
+#   RATE_CONSTANT       5e-09
+#   MONOD
+#     SPECIES_NAME        Acetate-
+#     HALF_SATURATION_CONSTANT 4.00e-02
+#     THRESHOLD_CONCENTRATION 0.00e+00
+#   /
+#   INHIBITION
+#     SPECIES_NAME        O2(aq)
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 1.00e-07
+#   /
+#   INHIBITION
+#     SPECIES_NAME        H+
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 7.9e-06
+#   /
+#   INHIBITION
+#     SPECIES_NAME        Fe+++
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 1.00e-4
+#   /
+# /
+
+# # Fe(II) oxidation
+# MICROBIAL_REACTION
+#   REACTION 1.00e+00 Fe++  + 2.50e-01 O2(aq)  + 1.00e+00 H+  -> 1.00e+00 Fe+++  + 5.00e-01 H2O 
+#   RATE_CONSTANT       1.50e-06
+#   MONOD
+#     SPECIES_NAME        O2(aq)
+#     HALF_SATURATION_CONSTANT 1.00e-04
+#     THRESHOLD_CONCENTRATION 0.00e+00
+#   /
+#   MONOD
+#     SPECIES_NAME        Fe++
+#     HALF_SATURATION_CONSTANT 1.00e-01
+#     THRESHOLD_CONCENTRATION 1.10e-15
+#   /
+# /
+
+
+# # Fe(III) reduction
+# MICROBIAL_REACTION
+#   REACTION 1.00e+00 Acetate-  + 8.00e+00 Fe+++  + 2.00e+00 H2O  -> 2.00e+00 CO2(aq) + 8.00e+00 Fe++  + 7.00e+00 H+
+#   RATE_CONSTANT       2.25e-09
+#   MONOD
+#     SPECIES_NAME        Acetate-
+#     HALF_SATURATION_CONSTANT 4.00e-02
+#     THRESHOLD_CONCENTRATION 1.10e-15
+#   /
+#   MONOD
+#     SPECIES_NAME        Fe+++
+#     HALF_SATURATION_CONSTANT 1.00e-8
+#     THRESHOLD_CONCENTRATION 1.10e-15
+#   /
+#   INHIBITION
+#     SPECIES_NAME        O2(aq)
+#     TYPE MONOD
+#     INHIBITION_CONSTANT 1.00e-05
+#   /
+# /
+
+# SORPTION
+#   ION_EXCHANGE_RXN
+#     CEC 2.00e+3        
+#     CATIONS
+#       H+    1.0e+00 REFERENCE
+#       Fe++  1.00e-01
+#       Fe+++ 3.00e-01
+#       # Mg++ 1.10e+00
+#       # Ca++ 4.10e+00
+#       # Na+ 1.00e+00 REFERENCE
+#       # K+ 9.00e-01
+#     /
+#   /
+# /
+
+
+LOG_FORMULATION
+ACTIVITY_COEFFICIENTS TIMESTEP
+DATABASE ./db/hanford_nm_DOMacid_tune.dat
+
+OUTPUT
+  !PH
+  TOTAL
+  FREE_ION
+  PRIMARY_SPECIES
+  SECONDARY_SPECIES
+  MINERALS
+/
+END
+
+#=========================== solver options ===================================
+#=========================== initial constraint ============================
+CONSTRAINT oc_rich
+CONCENTRATIONS
+  DOM1                 1.3827e-03 F
+  O2(aq)               1.0e-15 F
+  H+                   5.10 P
+  Acetate-             1.0e-15 F
+  H2(aq)               1.0e-15 F
+  # # Tracer               1.0e-15 F
+  Fe++                 0.65e-4 F
+  Fe+++                6.500e-06 T
+  CH4(aq)              1.0e-15 F
+  CO2(aq)              1.0e-15 F
+  DOM1_A-              6.000e-04 T
+/
+MINERALS
+  SOM                 0.1    0.7 m^2/m^3
+  Fe(OH)3             1.d-20 1.0 m^2/m^3
+/
+END
+
+CONSTRAINT oc_poor
+CONCENTRATIONS
+  DOM1                 1.3827e-03 F
+  O2(aq)               1.0e-15 F
+  H+                   5.10 P
+  Acetate-             1.0e-15 F
+  H2(aq)               1.0e-15 F
+  # # Tracer               1.0e-15 F
+  Fe++                 0.80e-4 F
+  Fe+++                1.000e-05 T
+  CH4(aq)              1.0e-15 F
+  CO2(aq)              1.0e-15 F
+  DOM1_A-              6.000e-04 T
+/
+MINERALS
+ # [mineral name] [volume fraction] [surface area] 
+  SOM                 0.1     0.7 m^2/m^3
+  Fe(OH)3             1.d-20  1.0 m^2/m^3
+/
+END
+#=========================== discretization ===================================
+GRID
+TYPE STRUCTURED
+NXYZ 100 1 1
+BOUNDS
+  0.d0 0.d0 0.d0
+  6.d0 1.d0 1.d0
+/
+END
+
+#=========================== fluid properties =================================
+FLUID_PROPERTY
+DIFFUSION_COEFFICIENT 1.d-9
+END
+
+#=========================== material properties ==============================
+MATERIAL_PROPERTY peat
+ID 1
+POROSITY 0.25d0
+TORTUOSITY 1.d0
+END
+
+#=========================== output options ===================================
+OUTPUT
+#  TIMES y 5. 10. 15. 20.
+TIMES y 0.25 0.50 0.75 1.
+FORMAT HDF5
+END
+
+#=========================== times ============================================
+TIME
+FINAL_TIME 1.d0 y            ! A(aq) at 50m midpoint
+INITIAL_TIMESTEP_SIZE 1.d0 h
+MAXIMUM_TIMESTEP_SIZE 2.5d-1 y
+END
+
+#=========================== regions ==========================================
+REGION all
+COORDINATES
+0.d0 0.d0 0.d0
+6.d0 1.d0 1.d0
+/
+END
+
+REGION west
+FACE WEST
+COORDINATES
+0.d0 0.d0 0.d0
+0.d0 1.d0 1.d0
+/
+END
+
+REGION east
+FACE EAST
+COORDINATES
+6.d0 0.d0 0.d0
+6.d0 1.d0 1.d0
+/
+END
+
+
+#=========================== transport conditions =============================
+TRANSPORT_CONDITION initial
+TYPE ZERO_GRADIENT
+CONSTRAINT_LIST
+  0.d0 oc_rich
+/
+END
+
+#=========================== condition couplers ===============================
+# initial condition
+INITIAL_CONDITION
+TRANSPORT_CONDITION initial
+REGION all
+END
+
+BOUNDARY_CONDITION outlet
+TRANSPORT_CONDITION initial
+REGION east
+END
+
+
+#=========================== stratigraphy couplers ============================
+STRATA
+REGION all
+MATERIAL peat
+END
+
+
+END_SUBSURFACE
