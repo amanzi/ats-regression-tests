@@ -165,6 +165,9 @@
 
     <ParameterList name="subgrid:*-transport" type="ParameterList">
       <Parameter name="PK type" type="string" value="transport ATS"/>
+      <ParameterList name="clip negative concentrations by component" type="ParameterList">
+        <Parameter name="Tracer1" type="bool" value="true"/>
+      </ParameterList>
       <Parameter name="domain name" type="string" value="subgrid:*"/>
       <Parameter name="advection spatial discretization order" type="int" value="2"/>
       <Parameter name="temporal discretization order" type="int" value="1"/>
@@ -250,6 +253,9 @@
 
     <ParameterList name="surface transport" type="ParameterList">
       <Parameter name="PK type" type="string" value="transport ATS"/>
+      <ParameterList name="clip negative concentrations by component" type="ParameterList">
+        <Parameter name="Tracer1" type="bool" value="true"/>
+      </ParameterList>
       <Parameter name="domain name" type="string" value="surface"/>
       <Parameter name="advection spatial discretization order" type="int" value="1"/>
       <Parameter name="temporal discretization order" type="int" value="1"/>
