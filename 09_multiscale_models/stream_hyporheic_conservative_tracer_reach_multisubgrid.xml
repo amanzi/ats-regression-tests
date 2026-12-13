@@ -178,6 +178,10 @@
 
     <ParameterList name="surface transport" type="ParameterList">
       <Parameter name="PK type" type="string" value="transport ATS"/>
+      <ParameterList name="clip negative concentrations by component" type="ParameterList">
+        <Parameter name="Tracer1" type="bool" value="true"/>
+        <Parameter name="Tracer2" type="bool" value="true"/>
+      </ParameterList>
       <Parameter name="domain name" type="string" value="surface"/>
       <Parameter name="saturation liquid" type="string" value="ponded_depth"/>
       <Parameter name="previous saturation liquid" type="string" value="prev_ponded_depth"/>
@@ -318,6 +322,10 @@
 
     <ParameterList name="subgrid_1:*-transport" type="ParameterList">
       <Parameter name="PK type" type="string" value="transport ATS"/>
+      <ParameterList name="clip negative concentrations by component" type="ParameterList">
+        <Parameter name="Tracer1" type="bool" value="true"/>
+        <Parameter name="Tracer2" type="bool" value="true"/>
+      </ParameterList>
       <Parameter name="domain name" type="string" value="subgrid_1:*"/>
       <Parameter name="component names" type="Array(string)" value="{Tracer1, Tracer2}"/>
       <Parameter name="advection spatial discretization order" type="int" value="1"/>
@@ -365,6 +373,10 @@
 
     <ParameterList name="subgrid_2:*-transport" type="ParameterList">
       <Parameter name="PK type" type="string" value="transport ATS"/>
+      <ParameterList name="clip negative concentrations by component" type="ParameterList">
+        <Parameter name="Tracer1" type="bool" value="true"/>
+        <Parameter name="Tracer2" type="bool" value="true"/>
+      </ParameterList>
       <Parameter name="domain name" type="string" value="subgrid_2:*"/>
       <Parameter name="component names" type="Array(string)" value="{Tracer1, Tracer2}"/>
       <Parameter name="advection spatial discretization order" type="int" value="1"/>
