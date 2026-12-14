@@ -86,6 +86,8 @@
       <Parameter name="PK type" type="string" value="richards flow"/>
       <Parameter name="modify predictor for flux BCs" type="bool" value="true"/>
       <Parameter name="relative permeability method" type="string" value="upwind with Darcy flux"/>
+      <Parameter name="upwind flux epsilon" type="double" value="0.04"/>
+      <Parameter name="upwind flux epsilon units" type="string" value="potential difference [Pa]"/>
       <Parameter name="permeability rescaling" type="double" value="10000000.0"/>
       <Parameter name="debug cells" type="Array(int)" value="{0, 99}"/>
       <ParameterList name="verbose object" type="ParameterList">
