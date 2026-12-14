@@ -162,6 +162,8 @@
 
     <ParameterList name="subsurface flow">
       <Parameter name="PK type" type="string" value="richards flow"/>
+      <Parameter name="upwind flux epsilon" type="double" value="1e-05"/>
+      <Parameter name="upwind flux epsilon units" type="string" value="flux"/>
       <Parameter name="darcy flux key" type="string" value="water_flux"/>
       <Parameter name="primary variable key" type="string" value="pressure"/>
       <Parameter name="initial timestep" type="double" value="1.0"/>

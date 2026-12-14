@@ -133,6 +133,8 @@
 
     <ParameterList name="subsurface flow" type="ParameterList">
       <Parameter name="PK type" type="string" value="richards flow"/>
+      <Parameter name="upwind flux epsilon" type="double" value="0.0003"/>
+      <Parameter name="upwind flux epsilon units" type="string" value="potential difference [Pa]"/>
       <Parameter name="primary variable key" type="string" value="pressure"/>
       <Parameter name="relative permeability method" type="string" value="upwind with Darcy flux"/>
       <Parameter name="permeability rescaling" type="double" value="10000000.0"/>
@@ -461,7 +463,6 @@
       <Parameter name="direction normalized flux" type="bool" value="true"/>
       <Parameter name="region" type="string" value="surface outlet"/>
       <Parameter name="functional" type="string" value="extensive integral"/>
-      <Parameter name="delimiter" type="string" value=""/>
       <Parameter name="location name" type="string" value="face"/>
       <Parameter name="write interval" type="int" value="1"/>
       <Parameter name="observation output filename" type="string" value="surface_outlet_flux.dat"/>

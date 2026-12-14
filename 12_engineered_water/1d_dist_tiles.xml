@@ -57,7 +57,6 @@
       <Parameter name="variable" type="string" value="surface-water_source_tile"/>
       <Parameter name="region" type="string" value="surface domain"/>
       <Parameter name="functional" type="string" value="integral"/>
-      <Parameter name="delimiter" type="string" value=""/>
       <Parameter name="location name" type="string" value="cell"/>
       <Parameter name="write interval" type="int" value="1"/>
       <Parameter name="observation output filename" type="string" value="surface_tile_src.dat"/>
@@ -67,7 +66,6 @@
       <Parameter name="variable" type="string" value="water_source"/>
       <Parameter name="region" type="string" value="computational domain"/>
       <Parameter name="functional" type="string" value="integral"/>
-      <Parameter name="delimiter" type="string" value=""/>
       <Parameter name="location name" type="string" value="cell"/>
       <Parameter name="write interval" type="int" value="1"/>
       <Parameter name="observation output filename" type="string" value="domain_tile_sink.dat"/>
