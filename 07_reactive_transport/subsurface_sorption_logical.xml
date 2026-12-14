@@ -71,7 +71,6 @@
       <Parameter name="variable" type="string" value="total_component_concentration"/>
       <Parameter name="functional" type="string" value="point"/>
       <Parameter name="region" type="string" value="outlet"/>
-      <Parameter name="delimiter" type="string" value=""/>
       <Parameter name="location name" type="string" value="cell"/>
       <Parameter name="number of vectors" type="int" value="1"/>
       <Parameter name="write interval" type="int" value="1"/>
@@ -83,7 +82,6 @@
       <Parameter name="variable" type="string" value="total_sorbed"/>
       <Parameter name="functional" type="string" value="point"/>
       <Parameter name="region" type="string" value="outlet"/>
-      <Parameter name="delimiter" type="string" value=""/>
       <Parameter name="location name" type="string" value="cell"/>
       <Parameter name="number of vectors" type="int" value="1"/>
       <Parameter name="write interval" type="int" value="1"/>
