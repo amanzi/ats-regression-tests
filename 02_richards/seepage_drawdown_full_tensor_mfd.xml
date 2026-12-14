@@ -86,6 +86,8 @@
     <ParameterList name="Richards" type="ParameterList">
       <Parameter name="primary variable key" type="string" value="pressure"/>
       <Parameter name="PK type" type="string" value="richards flow"/>
+      <Parameter name="upwind flux epsilon" type="double" value="1e-05"/>
+      <Parameter name="upwind flux epsilon units" type="string" value="flux"/>
       <Parameter name="modify predictor for flux BCs" type="bool" value="true"/>
       <Parameter name="relative permeability method" type="string" value="upwind with Darcy flux"/>
       <Parameter name="permeability rescaling" type="double" value="10000000.0"/>

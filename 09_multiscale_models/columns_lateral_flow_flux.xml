@@ -320,6 +320,8 @@
 
     <ParameterList name="column:*-flow" type="ParameterList">
       <Parameter name="PK type" type="string" value="permafrost flow"/>
+      <Parameter name="upwind flux epsilon" type="double" value="0.01"/>
+      <Parameter name="upwind flux epsilon units" type="string" value="potential difference [Pa]"/>
       <Parameter name="domain name" type="string" value="column:*"/>
       <Parameter name="primary variable key suffix" type="string" value="pressure"/>
       <Parameter name="source term" type="bool" value="false"/>
