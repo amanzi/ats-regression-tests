@@ -1,2 +1,2 @@
-ATS: b'ats-1.5-dev-75-g25a6c247'
-Amanzi: b'amanzi-1.4-dev-1130-g0a154715c3'
+ATS: b'ats-1.5-dev-176-g0808555ae'
+Amanzi: b'amanzi-1.6-dev-542-ge38fee614c'
