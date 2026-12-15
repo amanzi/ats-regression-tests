@@ -3,7 +3,7 @@
     <ParameterList name="domain" type="ParameterList">
       <Parameter name="mesh type" type="string" value="generate mesh"/>
       <ParameterList name="generate mesh parameters" type="ParameterList">
-        <Parameter name="number of cells" type="Array(int)" value="{1, 1, 100}"/>
+        <Parameter name="number of cells" type="Array(int)" value="{1, 1, 10}"/>
         <Parameter name="domain low coordinate" type="Array(double)" value="{0.0, 0.0, 0.0}"/>
         <Parameter name="domain high coordinate" type="Array(double)" value="{1.0, 1.0, 10.0}"/>
         <Parameter name="Number of mesh blocks" type="int" value="1"/>
@@ -86,7 +86,7 @@
       <Parameter name="relative permeability method" type="string" value="upwind with Darcy flux"/>
       <Parameter name="permeability rescaling" type="double" value="10000000.0"/>
       <Parameter name="modify predictor for flux BCs" type="bool" value="true"/>
-      <Parameter name="debug cells" type="Array(int)" value="{0, 99}"/>
+      <Parameter name="debug cells" type="Array(int)" value="{0, 9}"/>
       <ParameterList name="verbose object" type="ParameterList">
         <Parameter name="verbosity level" type="string" value="high"/>
       </ParameterList>
@@ -162,7 +162,8 @@
             <Parameter name="regions" type="Array(string)" value="{surface}"/>
             <ParameterList name="outward water flux" type="ParameterList">
               <ParameterList name="function-constant" type="ParameterList">
-                <Parameter name="value" type="double" value="-0.0005"/>
+                <!-- <Parameter name="value" type="double" value="-0.0005"/> -->
+                <Parameter name="value" type="double" value="-0.0"/>
               </ParameterList>
             </ParameterList>
           </ParameterList>
