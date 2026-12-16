@@ -519,7 +519,7 @@
     </ParameterList>
   </ParameterList>
   <ParameterList name="checkpoint">
-    <Parameter name="cycles" type="Array(int)" value="{0, 60, 139, 610}"/>
+    <Parameter name="cycles" type="Array(int)" value="{0, 60, 136, 657}"/>
   </ParameterList>
 
   <ParameterList name="observations" type="ParameterList">
