@@ -1,2 +1,2 @@
-ATS: unknown
-Amanzi: unknown
+ATS: b'ats-1.5-dev-183-ge1ae6670'
+Amanzi: b'amanzi-1.6-dev-557-g7fcfc29d8'

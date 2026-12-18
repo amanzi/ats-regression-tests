@@ -192,6 +192,7 @@
 
     <ParameterList name="subsurface flow" type="ParameterList">
       <Parameter name="PK type" type="string" value="permafrost flow"/>
+      <Parameter name="upwind smoothing method" type="string" value="arithmetic mean"/>
       <Parameter name="primary variable key" type="string" value="pressure"/>
       <Parameter name="domain name" type="string" value="domain"/>
       <Parameter name="source term" type="bool" value="true"/>
