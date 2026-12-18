@@ -161,8 +161,6 @@
 
     <ParameterList name="flow">
       <Parameter name="PK type" type="string" value="richards flow"/>
-      <Parameter name="upwind flux epsilon" type="double" value="0.0087"/>
-      <Parameter name="upwind flux epsilon units" type="string" value="potential difference [Pa]"/>
       <Parameter name="darcy flux key" type="string" value="water_flux"/>
       <Parameter name="primary variable key" type="string" value="pressure"/>
       <Parameter name="permeability rescaling" type="double" value="10000000.0"/>
