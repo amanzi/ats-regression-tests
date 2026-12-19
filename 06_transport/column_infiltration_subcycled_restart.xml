@@ -53,10 +53,10 @@
   </ParameterList>
 
   <ParameterList name="cycle driver">
-    <Parameter name="restart from checkpoint file" type="string" value="../data/column_infiltration_subcycled_checkpoint00006.h5"/>
     <Parameter name="start time" type="double" value="0.0"/>
     <Parameter name="end time" type="double" value="150.0"/>
     <Parameter name="end time units" type="string" value="d"/>
+    <Parameter name="restart from checkpoint file" type="string" value="../data/column_infiltration_subcycled_checkpoint00006.h5"/>
     <ParameterList name="PK tree">
       <ParameterList name="flow and transport">
         <Parameter name="PK type" type="string" value="coupled flow and transport"/>
@@ -79,6 +79,9 @@
           </ParameterList>
         </ParameterList>
       </ParameterList>
+    </ParameterList>
+    <ParameterList name="timestep manager" type="ParameterList">
+      <Parameter name="prescribed timesteps file name" type="string" value="../data/column_infiltration_subcycled_restart_dts.h5"/>
     </ParameterList>
   </ParameterList>
   <ParameterList name="PKs">
@@ -448,18 +451,6 @@
     </ParameterList>
   </ParameterList>
   <ParameterList name="checkpoint">
-    <Parameter name="times start period stop" type="Array(double)" value="{0.0, 10.0, -1.0}"/>
-    <Parameter name="times start period stop units" type="string" value="d"/>
-  </ParameterList>
-
-  <ParameterList name="visualization">
-    <ParameterList name="surface">
-      <Parameter name="times start period stop" type="Array(double)" value="{0.0, 10.0, -1.0}"/>
-      <Parameter name="times start period stop units" type="string" value="d"/>
-    </ParameterList>
-    <ParameterList name="domain">
-      <Parameter name="times start period stop" type="Array(double)" value="{0.0, 10.0, -1.0}"/>
-      <Parameter name="times start period stop units" type="string" value="d"/>
-    </ParameterList>
+    <Parameter name="cycles" type="Array(int)" value="{6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}"/>
   </ParameterList>
 </ParameterList>

@@ -91,6 +91,9 @@
         </ParameterList>
       </ParameterList>
     </ParameterList>
+    <ParameterList name="timestep manager" type="ParameterList">
+      <Parameter name="prescribed timesteps file name" type="string" value="../data/infiltration_drain_pflotran_crunch_calcite_surface_subsurface_dts.h5"/>
+    </ParameterList>
   </ParameterList>
   <ParameterList name="PKs">
 
@@ -644,18 +647,6 @@
     </ParameterList>
   </ParameterList>
   <ParameterList name="checkpoint">
-    <Parameter name="times start period stop" type="Array(double)" value="{0.0, 10.0, -1.0}"/>
-    <Parameter name="times start period stop units" type="string" value="d"/>
-  </ParameterList>
-
-  <ParameterList name="visualization">
-    <ParameterList name="domain">
-      <Parameter name="times start period stop" type="Array(double)" value="{0.0, 10.0, -1.0}"/>
-      <Parameter name="times start period stop units" type="string" value="d"/>
-    </ParameterList>
-    <ParameterList name="surface">
-      <Parameter name="times start period stop" type="Array(double)" value="{0.0, 10.0, -1.0}"/>
-      <Parameter name="times start period stop units" type="string" value="d"/>
-    </ParameterList>
+    <Parameter name="cycles" type="Array(int)" value="{0, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21}"/>
   </ParameterList>
 </ParameterList>

@@ -89,6 +89,9 @@
         </ParameterList>
       </ParameterList>
     </ParameterList>
+    <ParameterList name="timestep manager" type="ParameterList">
+      <Parameter name="prescribed timesteps file name" type="string" value="../data/diffuse_three_dts.h5"/>
+    </ParameterList>
   </ParameterList>
   <ParameterList name="PKs">
 
@@ -132,9 +135,9 @@
           <Parameter name="backtrack lag" type="int" value="0"/>
           <Parameter name="backtrack factor" type="double" value="0.5"/>
           <Parameter name="backtrack tolerance" type="double" value="0.0001"/>
-          <Parameter name="nonlinear tolerance" type="double" value="0.000001"/>
-          <Parameter name="diverged tolerance" type="double" value="1000000.0"/>
-          <Parameter name="limit iterations" type="int" value="21"/>
+          <Parameter name="nonlinear tolerance" type="double" value="1e-8"/>
+          <Parameter name="diverged tolerance" type="double" value="10000000000.0"/>
+          <Parameter name="limit iterations" type="int" value="100"/>
         </ParameterList>
         <ParameterList name="timestep controller smarter parameters">
           <Parameter name="max iterations" type="int" value="15"/>
@@ -410,15 +413,7 @@
       </ParameterList>
     </ParameterList>
   </ParameterList>
-  <ParameterList name="visualization">
-    <ParameterList name="domain" type="ParameterList">
-      <Parameter name="times start period stop" type="Array(double)" value="{0.0, 100.0, -1.0}"/>
-      <Parameter name="times start period stop units" type="string" value="d"/>
-    </ParameterList>
-  </ParameterList>
-
   <ParameterList name="checkpoint">
-    <Parameter name="times start period stop" type="Array(double)" value="{0.0, 1000.0, -1.0}"/>
-    <Parameter name="times start period stop units" type="string" value="d"/>
+    <Parameter name="cycles" type="Array(int)" value="{0, 42}"/>
   </ParameterList>
 </ParameterList>
